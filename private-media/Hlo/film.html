@@ -147,7 +147,7 @@ footer b{color:var(--coral);font-weight:500}
       <div id="scene" aria-live="polite" aria-atomic="true">
         <div class="tag">A little film for G3</div>
         <h1>Oru <em>Hello.</em></h1>
-        <p id="words">G3, oru nimisham free ah?<br>Unakku oru kutty padam.</p>
+        <p id="words">G3, oru nimisham free ah?<br>Oru “hi” sollanum. Konjam perusa.</p>
       </div>
       <div class="controls">
         <button class="nav" id="prev" hidden aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -162,18 +162,27 @@ footer b{color:var(--coral);font-weight:500}
 <audio preload="auto" src="{soundtrack}"></audio>
 <script>
   const scenes = [
-    ["Opening shot", "Semma", "serious.", "Appa kadaiyila ukkandhu veliya paakura indha shot ku oru background voice venum. “Indha ponnu enna yosikkudhu?”"],
-    ["Outdoor shoot", "Light", "please!", "Director konjam light venumnu dhaan kettaanga. Suriyan motha bulb ah yum on pannitaan pola!"],
-    ["Special appearance", "Guest", "star.", "Indha scene la mattum unakku competition irukku, G3. Andha poona kutty ku dialogue kooda thevai illa."],
-    ["Interval", "Juice", "break.", "Oru nimisha padathukku interval ah nu kekka koodadhu. Indha juice mudinja dhaan shooting start aagum."],
-    ["Back on set", "Last", "shot.", "Light correct, frame correct, location super. Ippo dhaan nyabagam vandhuchu… naan solla vandhadha sollave illa."],
-    ["Written by Aby", "Oru", "dialogue.", "Nee Viscom padikkura. Naan code ezhudhuren. Adhaan rendu peroda field um serthu oru kutty padam panniten. Dialogue enna na…"],
-    ["The end", "Hi,", "G3!", "Avlo dhaan. Oru hi solla ivlo build-up. Seri, innikku enna kadha?"]
+    ["School mudinja evening", "Nee", "paatha…", "Nee appa kadaiyila. Naan apartment keezha. Naan paatha nee paakka maatta. Nee paatha naan paakka maatten!"],
+    ["Parking la", "Oru", "whistle.", "Nee thirumbi paakkanumnu whistle adippen. Adhuvum work aagala na, friends kitta konjam sathama pesuven."],
+    ["Un school bag", "Post", "box.", "Kaalaila un bag oda bottle pocket la en letter. Lunch break la computer lab steps kitta un reply."],
+    ["Un favourite memory", "Andha", "mazhai.", "Namma school days la unakku enna romba pidichudhunu ketten. Nee andha mazhai naala pathi sonna."],
+    ["Ivlo varusham kazhichum", "Innum", "nyabagam.", "Naan un kooda nadandhu vandhen. Avlo dhaan. Andha chinna vishayam unakku ivlo special nu ippo dhaan theriyum."],
+    ["Moonu varusham kazhichu", "Adhe", "sirippu.", "Phone la nee ‘hello’ sonna. Rendu perum sirichittom. Appo oru smile la mudinja pechu, annikku night aaru mani neram pochu!"],
+    ["From Aby", "Hi,", "G3!", "Thirumba un kadhaiya kekka mudiyudhe… adhu enakku romba sandhosham. Seri, innikku enna kadha?"]
   ];
   const photos = document.querySelectorAll(".stills img");
-  // Accents in this recording of Pesamale, in milliseconds. The last frame stays after playback.
-  const cuts = [0, 7665, 15450, 22435, 33690, 44250, 54310, 60000];
-  const end = cuts.at(-1);
+  // Pesamale's strong downbeats repeat every 1.875 s, starting at 1.81 s.
+  const firstBeat = 1810;
+  const beatLength = 1875;
+  const end = 60000;
+  const cuts = [0, ...[4, 8, 12, 16, 20, 26].map(beat => firstBeat + (beat - 1) * beatLength), end];
+  const photoOrder = [
+    1, 2, 5, 0,  6, 4, 7, 3,
+    2, 0, 1, 5,  4, 3, 6, 7,
+    5, 1, 0, 2,  3, 7, 4, 6,
+    1, 5, 7, 0,  2, 4, 6, 7
+  ];
+  let activePhoto = 0;
   const bars = scenes.map((_, i) => {
     const bar = document.createElement("i");
     bar.style.flexGrow = cuts[i + 1] - cuts[i];
@@ -225,11 +234,6 @@ footer b{color:var(--coral);font-weight:500}
     document.querySelector("h1").replaceChildren(title + " ", em);
     document.querySelector("#words").textContent = words;
     document.querySelector("#cue").textContent = index === scenes.length - 1 ? "The end" : "Scene 0" + (index + 1);
-    photos.forEach((photo, i) => {
-      const active = i === index + 1;
-      photo.classList.toggle("active", active);
-      photo.setAttribute("aria-hidden", String(!active));
-    });
     const copy = document.querySelector("#scene");
     copy.classList.remove("enter");
     void copy.offsetWidth;
@@ -244,11 +248,24 @@ footer b{color:var(--coral);font-weight:500}
     play.querySelector("path").setAttribute("d", frame !== null ? "M4 3h4v14H4zM12 3h4v14h-4z" : "M4 2L18 10 4 18Z");
   }
 
+  /** @param {number} position Soundtrack position in milliseconds, including after a seek. */
+  function showPhoto(position) {
+    const beat = position < firstBeat ? 0 : 1 + Math.floor((position - firstBeat) / beatLength);
+    const index = photoOrder[Math.min(beat, photoOrder.length - 1)];
+    if (activePhoto === index) return;
+    photos[activePhoto].classList.remove("active");
+    photos[activePhoto].setAttribute("aria-hidden", "true");
+    photos[index].classList.add("active");
+    photos[index].removeAttribute("aria-hidden");
+    activePhoto = index;
+  }
+
   /** @param {number} position Playback position in milliseconds. */
   function render(position) {
     elapsed = Math.min(end, Math.max(0, position));
     music.volume = 0.7 * Math.min(1, (end - elapsed) / 1800);
     const current = Math.min(cuts.findLastIndex(cut => cut <= elapsed), scenes.length - 1);
+    showPhoto(elapsed);
     if (scene !== current) show(current);
     const clock = new Date(elapsed).toISOString().slice(14, 19);
     const display = document.querySelector("#clock");

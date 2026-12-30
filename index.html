@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Oru Hello. · For G3</title>
+<style>
+@font-face{font-family:Story;src:url("private-media/Hlo/assets/cormorant-garamond.woff2") format("woff2");font-style:italic;font-weight:600}
+@font-face{font-family:Sans;src:url("private-media/Hlo/assets/dm-sans.woff2") format("woff2");font-weight:500}
+:root{--ink:#0c1c25;--paper:#fff2db;--sun:#ffda85;--coral:#ff9475;--mist:#c6d9da;color-scheme:dark}
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}
+body{background:var(--ink);color:var(--paper);font:500 17px/1.55 Sans,system-ui,sans-serif}
+button{cursor:pointer;color:inherit;font:inherit;background:none;border:0;padding:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--paper);outline-offset:5px}
+svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+main{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(20px,4.6svh,60px) max(6vw,(100vw - 1320px)/2);
+  background:radial-gradient(ellipse at 76% 30%,#31605f 0,transparent 46%),radial-gradient(ellipse at 11% 95%,#213e49,transparent 45%),linear-gradient(135deg,#0c1c25,#0d2430 64%,#142430)}
+main::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.095;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.87' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}
+header,footer,.brand,.controls,.play,.nav,.time{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+.brand,.meta,.time,footer,.tag{font:500 11px/1.4 Sans,sans-serif;text-transform:uppercase;letter-spacing:.19em}
+.brand{gap:12px;color:var(--paper)}
+.brand svg{width:35px;color:var(--sun);stroke-width:1.7}
+.meta{display:flex;align-items:center;gap:9px;min-height:44px;margin-block:-7px;color:var(--mist);letter-spacing:.12em}
+.meta svg{width:21px;stroke-width:1.7;color:var(--sun)}
+.meta[aria-pressed="false"] .waves,.meta[aria-pressed="true"] .cross{display:none}
+.stage{width:min(100%,1150px);margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:5svh 0 6svh}
+.poster{position:relative;grid-column:2;grid-row:1;justify-self:center;width:min(34vw,48svh,465px);transform:rotate(5deg)}
+.film{border-radius:3px;position:relative;padding:7% 4%;background:#101718;box-shadow:0 30px 52px #020a0b66,0 6px 12px #03111a55;outline:1px solid #fff2}
+.film::before,.film::after{content:"";position:absolute;left:4%;width:92%;height:2.5%;
+  background:repeating-linear-gradient(90deg,#dedac5 0 4%,transparent 4% 7.69%);opacity:.84}
+.film::before{top:2%}.film::after{bottom:2%;transform:scaleX(-1)}
+.stills{position:relative;aspect-ratio:4/5;overflow:hidden;background:#233940}
+.stills img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .13s ease-out}
+.stills img.active{opacity:1}
+.stills img:nth-child(1){object-position:center 13%}
+.stills img:nth-child(2){object-position:center 8%}
+.stills img:nth-child(4){object-position:center 75%}
+.stills img:nth-child(5){object-position:center 35%}
+.stills img:nth-child(7){object-position:center 5%}
+.stills img:nth-child(8){object-position:center 9%}
+.stills::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 70px #16242630;background:linear-gradient(165deg,#ffc37c12,#13303310)}
+.stock{position:absolute;right:1%;top:14%;font:9px monospace;letter-spacing:.23em;color:var(--sun);writing-mode:vertical-rl}
+.spark{position:absolute;left:-12%;top:6%;width:24%;color:var(--sun);transform:rotate(-12deg);fill:currentColor;stroke:none}
+.smile{position:absolute;right:-10%;bottom:-4%;width:28%;transform:rotate(-13deg);color:var(--coral);stroke-width:4}
+.copy{grid-row:1;grid-column:1;padding:0 3% 0 6%;position:relative}
+.tag{display:flex;align-items:center;gap:13px;color:var(--sun);margin-bottom:20px}
+.tag::before{content:"";width:36px;height:1px;background:currentColor}
+h1{font:italic 600 clamp(70px,min(9.3vw,16svh),150px)/.89 Story,Georgia,serif;letter-spacing:-.055em}
+h1 em{color:var(--sun);display:block;position:relative;width:fit-content}
+h1 em::after{content:"";position:absolute;left:4%;width:104%;height:12%;bottom:-13%;border-top:3px solid var(--coral);border-radius:50%;transform:rotate(-3deg)}
+#words{font-size:clamp(16px,1.4vw,21px);line-height:1.6;color:#e3ece8;max-width:39ch;margin-top:clamp(25px,5svh,56px);text-wrap:pretty}
+.enter{animation:appear .55s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}}
+.controls{margin-top:clamp(22px,4svh,50px);gap:20px}
+.play{background:var(--sun);border-radius:50px;gap:12px;min-height:54px;padding:12px 28px;color:var(--ink);font-size:16px;transition:transform .2s,background .2s}
+.play:hover{transform:translateY(-2px);background:#ffe6ad}
+.play svg{width:19px;height:19px;fill:currentColor;stroke:none}
+.nav{width:46px;height:46px;justify-content:center;border:1px solid #fff5;border-radius:50%}
+.nav:hover{background:#ffffff17}
+.nav svg{width:22px;stroke-width:1.75}
+[hidden]{display:none!important}
+.time{font-family:monospace;color:var(--mist);letter-spacing:.08em}
+footer{gap:28px;color:var(--mist);white-space:nowrap;font-size:10px}
+.track{flex:1;display:flex;align-items:center;gap:6px}
+.track i{height:3px;flex:1;background:#fff3;position:relative;border-radius:4px;overflow:hidden}
+.track i::before{content:"";position:absolute;inset:0;background:var(--sun);transform-origin:left;transform:scaleX(var(--played,0))}
+footer b{color:var(--coral);font-weight:500}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+  main{padding:20px 6vw max(20px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 56% 22%,#365e5c,transparent 55%),linear-gradient(160deg,#0b1d26,#102936)}
+  .brand,.meta{font-size:10px}.brand svg{width:29px}
+  .stage{display:flex;flex-direction:column;gap:clamp(22px,4svh,40px);padding:3svh 0;justify-content:center}
+  .poster{width:min(65vw,32svh,346px);transform:rotate(4deg)}
+  .stock{font-size:7px}
+  .copy{width:100%;text-align:center;padding:0}
+  .tag,.controls{justify-content:center}.tag{font-size:10px;gap:9px;margin-bottom:10px}
+  .tag::after{content:"";height:1px;width:26px;background:currentColor}.tag::before{width:26px}
+  h1{font-size:clamp(43px,min(15vw,8.4svh),94px);line-height:1}
+  h1 em{display:inline-block}
+  #words{margin:20px auto 0;font-size:clamp(15px,4.1vw,19px);line-height:1.45;text-wrap:balance;max-width:36ch}
+  .controls{gap:14px;margin-top:20px}.play{padding:12px 24px;min-height:48px;font-size:15px}
+  footer{gap:14px;font-size:9px;letter-spacing:.14em}
+  main:not(.cover) .poster{width:min(60vw,29svh,320px)}
+  main:not(.cover) h1{font-size:clamp(35px,11vw,70px)}
+}
+@media(max-height:600px) and (orientation:portrait){
+  main{padding-block:12px}.stage{gap:17px;padding:10px 0}
+  main:not(.cover) .poster{width:min(60vw,26svh)}
+  #words,.controls{margin-top:15px}
+}
+@media(max-height:550px) and (orientation:landscape){
+  main{padding:12px 5vw} .stage{display:grid;gap:0;padding:12px 0}
+  .poster,main:not(.cover) .poster{width:min(30vw,48svh)}
+  .copy{text-align:left;padding:0}.tag,.controls{justify-content:start;margin:0}.tag::after{display:none}
+  h1,main:not(.cover) h1{font-size:7vw}h1 em{display:inline-block}
+  #words{margin:14px 0;font-size:14px;line-height:1.35}.play{min-height:44px;padding:8px 18px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="cover">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 38 30" aria-hidden="true"><circle cx="8" cy="7" r="5"/><circle cx="20" cy="7" r="5"/><rect x="2" y="13" width="24" height="15" rx="4"/><path d="M26 18l9-4v13l-9-4M7 18h5"/></svg>
+      Aby Films
+    </div>
+    <button class="meta" aria-label="Music" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+        <path class="waves" d="M15 9q3 3 0 6M18 6q6 6 0 12"/>
+        <path class="cross" d="M16 10l5 5m0-5-5 5"/>
+      </svg>
+      <span>Music on</span>
+    </button>
+  </header>
+  <section class="stage">
+    <figure class="poster">
+      <div class="film">
+        <div class="stills">
+          <img class="active" src="private-media/Hlo/assets/3fd66b2d63.webp" alt="G3 in an orange sari by a sunlit window">
+          <img aria-hidden="true" src="private-media/Hlo/assets/d763eb7063.webp" alt="G3 looking out of her dad’s jewellery shop">
+          <img aria-hidden="true" src="private-media/Hlo/assets/550cdd73e7.webp" alt="G3 in a denim jacket shielding her eyes from the sun">
+          <img aria-hidden="true" src="private-media/Hlo/assets/1d1f3fed65.webp" alt="G3 in a red T-shirt with a kitten">
+          <img aria-hidden="true" src="private-media/Hlo/assets/9185af2204.webp" alt="G3 taking a juice break">
+          <img aria-hidden="true" src="private-media/Hlo/assets/98f05a04dc.webp" alt="G3 in maroon sitting on a rock above the hills">
+          <img aria-hidden="true" src="private-media/Hlo/assets/2d9d857c75.webp" alt="G3 in pink with a playful bear ears filter">
+          <img aria-hidden="true" src="private-media/Hlo/assets/018791fd3a.webp" alt="G3 smiling in a lime green kurta">
+        </div>
+        <span class="stock" aria-hidden="true">G3 &nbsp; ◆ &nbsp; 35 MM</span>
+      </div>
+      <svg class="spark" viewBox="0 0 88 94" aria-hidden="true">
+        <path d="M32 10Q34 47 64 50Q35 53 32 90Q29 54 1 50Q29 47 32 10M66 0Q68 18 84 20Q68 22 66 41Q64 22 49 20Q64 18 66 0M10 12Q11 21 19 23Q11 24 10 34Q9 24 1 23Q9 22 10 12"/>
+      </svg>
+      <svg class="smile" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="44" fill="var(--ink)"/>
+        <path d="M35 31v10m29-10v10M26 57q22 37 48 0"/>
+      </svg>
+    </figure>
+    <div class="copy">
+      <div id="scene" aria-live="polite" aria-atomic="true">
+        <div class="tag">A little film for G3</div>
+        <h1>Oru <em>Hello.</em></h1>
+        <p id="words">G3, oru nimisham free ah?<br>Oru “hi” sollanum. Konjam perusa.</p>
+      </div>
+      <div class="controls">
+        <button class="nav" id="prev" hidden aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2L18 10 4 18Z"/></svg><span>Play film</span></button>
+        <button class="nav" id="next" hidden aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <span class="time">01:00</span>
+      </div>
+    </div>
+  </section>
+  <footer><span id="cue">Intro</span><div class="track" aria-hidden="true"></div><span id="clock">00:00</span></footer>
+</main>
+<audio preload="auto" src="private-media/Hlo/assets/Pesamale.mp3"></audio>
+<script>
+  const scenes = [
+    ["School mudinja evening", "Nee", "paatha…", "Nee appa kadaiyila. Naan apartment keezha. Naan paatha nee paakka maatta. Nee paatha naan paakka maatten!"],
+    ["Parking la", "Oru", "whistle.", "Nee thirumbi paakkanumnu whistle adippen. Adhuvum work aagala na, friends kitta konjam sathama pesuven."],
+    ["Un school bag", "Post", "box.", "Kaalaila un bag oda bottle pocket la en letter. Lunch break la computer lab steps kitta un reply."],
+    ["Un favourite memory", "Andha", "mazhai.", "Namma school days la unakku enna romba pidichudhunu ketten. Nee andha mazhai naala pathi sonna."],
+    ["Ivlo varusham kazhichum", "Innum", "nyabagam.", "Naan un kooda nadandhu vandhen. Avlo dhaan. Andha chinna vishayam unakku ivlo special nu ippo dhaan theriyum."],
+    ["Moonu varusham kazhichu", "Adhe", "sirippu.", "Phone la nee ‘hello’ sonna. Rendu perum sirichittom. Appo oru smile la mudinja pechu, annikku night aaru mani neram pochu!"],
+    ["From Aby", "Hi,", "G3!", "Thirumba un kadhaiya kekka mudiyudhe… adhu enakku romba sandhosham. Seri, innikku enna kadha?"]
+  ];
+  const photos = document.querySelectorAll(".stills img");
+  // Pesamale's strong downbeats repeat every 1.875 s, starting at 1.81 s.
+  const firstBeat = 1810;
+  const beatLength = 1875;
+  const end = 60000;
+  const cuts = [0, ...[4, 8, 12, 16, 20, 26].map(beat => firstBeat + (beat - 1) * beatLength), end];
+  const photoOrder = [
+    1, 2, 5, 0,  6, 4, 7, 3,
+    2, 0, 1, 5,  4, 3, 6, 7,
+    5, 1, 0, 2,  3, 7, 4, 6,
+    1, 5, 7, 0,  2, 4, 6, 7
+  ];
+  let activePhoto = 0;
+  const bars = scenes.map((_, i) => {
+    const bar = document.createElement("i");
+    bar.style.flexGrow = cuts[i + 1] - cuts[i];
+    return bar;
+  });
+  document.querySelector(".track").append(...bars);
+  const play = document.querySelector(".play");
+  const prev = document.querySelector("#prev");
+  const next = document.querySelector("#next");
+  const music = document.querySelector("audio");
+  const sound = document.querySelector(".meta");
+  let scene = -1;
+  let elapsed = 0;
+  let start = 0;
+  let frame = null;
+
+  /** @param {boolean} enabled Whether to hear the soundtrack during playback. */
+  function setSound(enabled) {
+    music.muted = !enabled;
+    sound.setAttribute("aria-pressed", String(enabled));
+    sound.querySelector("span").textContent = enabled ? "Music on" : "Music off";
+  }
+
+  function syncMusic() {
+    if (frame === null) {
+      music.pause();
+      return;
+    }
+    music.currentTime = elapsed / 1000;
+    music.play().catch(error => {
+      if (error.name !== "AbortError") setSound(false);
+    });
+  }
+
+  sound.onclick = () => {
+    setSound(music.muted);
+    if (!music.muted && music.paused && frame !== null) syncMusic();
+  };
+
+  /** @param {number} index Zero-based scene, including the closing note. */
+  function show(index) {
+    const [tag, title, accent, words] = scenes[index];
+    scene = index;
+    document.querySelector("main").classList.remove("cover");
+    document.querySelector(".time").hidden = true;
+    document.querySelector(".tag").textContent = tag;
+    const em = document.createElement("em");
+    em.textContent = accent;
+    document.querySelector("h1").replaceChildren(title + " ", em);
+    document.querySelector("#words").textContent = words;
+    document.querySelector("#cue").textContent = index === scenes.length - 1 ? "The end" : "Scene 0" + (index + 1);
+    const copy = document.querySelector("#scene");
+    copy.classList.remove("enter");
+    void copy.offsetWidth;
+    copy.classList.add("enter");
+    prev.hidden = false;
+    prev.setAttribute("aria-label", index === 0 ? "Restart scene" : "Previous scene");
+    next.hidden = index === scenes.length - 1;
+  }
+
+  function updateButton() {
+    play.querySelector("span").textContent = frame !== null ? "Pause" : elapsed === end ? "Replay" : "Resume";
+    play.querySelector("path").setAttribute("d", frame !== null ? "M4 3h4v14H4zM12 3h4v14h-4z" : "M4 2L18 10 4 18Z");
+  }
+
+  /** @param {number} position Soundtrack position in milliseconds, including after a seek. */
+  function showPhoto(position) {
+    const beat = position < firstBeat ? 0 : 1 + Math.floor((position - firstBeat) / beatLength);
+    const index = photoOrder[Math.min(beat, photoOrder.length - 1)];
+    if (activePhoto === index) return;
+    photos[activePhoto].classList.remove("active");
+    photos[activePhoto].setAttribute("aria-hidden", "true");
+    photos[index].classList.add("active");
+    photos[index].removeAttribute("aria-hidden");
+    activePhoto = index;
+  }
+
+  /** @param {number} position Playback position in milliseconds. */
+  function render(position) {
+    elapsed = Math.min(end, Math.max(0, position));
+    music.volume = 0.7 * Math.min(1, (end - elapsed) / 1800);
+    const current = Math.min(cuts.findLastIndex(cut => cut <= elapsed), scenes.length - 1);
+    showPhoto(elapsed);
+    if (scene !== current) show(current);
+    const clock = new Date(elapsed).toISOString().slice(14, 19);
+    const display = document.querySelector("#clock");
+    if (display.textContent !== clock) display.textContent = clock;
+    bars.forEach((bar, i) => {
+      const fraction = (elapsed - cuts[i]) / (cuts[i + 1] - cuts[i]);
+      bar.style.setProperty("--played", Math.max(0, Math.min(1, fraction)));
+    });
+  }
+
+  /** @param {number} now Monotonic time in milliseconds. */
+  function tick(now) {
+    // Follow the audio clock even when muted. Keep a silent fallback if playback is blocked.
+    if (music.ended) render(end);
+    else if (music.paused || music.error) render(now - start);
+    else {
+      render(music.currentTime * 1000);
+      start = now - elapsed;
+    }
+    frame = elapsed === end ? null : requestAnimationFrame(tick);
+    if (frame === null) {
+      music.pause();
+      updateButton();
+    }
+  }
+
+  /** @param {number} position Playback position in milliseconds.
+   *  @param {boolean} playing Whether to keep advancing. */
+  function seek(position, playing) {
+    if (frame !== null) cancelAnimationFrame(frame);
+    render(position);
+    start = performance.now() - elapsed;
+    frame = playing && elapsed < end ? requestAnimationFrame(tick) : null;
+    syncMusic();
+    updateButton();
+  }
+
+  play.onclick = () => seek(elapsed === end ? 0 : elapsed, frame === null);
+  prev.onclick = () => seek(cuts[Math.max(0, scene - 1)], frame !== null || elapsed === end);
+  next.onclick = () => seek(cuts[scene + 1], frame !== null);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && frame !== null) seek(elapsed, false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === "ArrowLeft" && !prev.hidden) prev.click();
+    if (event.key === "ArrowRight" && !next.hidden) next.click();
+    if (event.code === "Space" && event.target === document.body) {
+      event.preventDefault();
+      play.click();
+    }
+  });
+</script>
+</body>
+</html>
